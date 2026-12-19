@@ -28,8 +28,11 @@ bool	is_int(std::string literal)
 		return true;
 
 	char*	end;
+	// errno catches values past LONG_MAX, which is INT_MAX where long is 32 bits
+	// (32-bit targets, WebAssembly): strtol would clamp them into int range.
+	errno = 0;
 	long	value = strtol(literal.c_str(), &end, 10);
-	return 	value && *end == '\0' && value >= INT_MIN && value <= INT_MAX;
+	return 	value && *end == '\0' && errno != ERANGE && value >= INT_MIN && value <= INT_MAX;
 }
 
 bool	is_float(std::string literal)
