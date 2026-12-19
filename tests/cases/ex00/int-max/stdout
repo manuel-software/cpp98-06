@@ -1,0 +1,4 @@
+char: impossible
+int: 2147483647
+float: 2147483648.0f
+double: 2147483647.0

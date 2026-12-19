@@ -1,0 +1,6 @@
+c: a
+i: 3
+f: 3.6
+d: 8.23
+&data : 0xADDRESS
+ptr   : 0xADDRESS
