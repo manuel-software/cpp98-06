@@ -28,8 +28,8 @@ bool	is_int(std::string literal)
 		return true;
 
 	char*	end;
-    long	value = strtol(literal.c_str(), &end, 10);
-    return 	value && *end == '\0' && value >= INT_MIN && value <= INT_MAX;
+	long	value = strtol(literal.c_str(), &end, 10);
+	return 	value && *end == '\0' && value >= INT_MIN && value <= INT_MAX;
 }
 
 bool	is_float(std::string literal)
@@ -41,8 +41,8 @@ bool	is_float(std::string literal)
 bool	is_double(std::string literal)
 {
 	char*	end;
-    double	value = strtod(literal.c_str(), &end);
-    return 	end != literal.c_str() && *end == '\0' && value;// != HUGE_VAL;
+	double	value = strtod(literal.c_str(), &end);
+	return 	end != literal.c_str() && *end == '\0' && value;// != HUGE_VAL;
 }
 
 e_type	get_type(std::string literal)
@@ -61,9 +61,9 @@ void	print_int(int d) { LOG("int: " << d); }
 void	print_char(char c)
 {
 	if (std::isprint(c))
-        LOG("char: '" << c << "'");
-    else
-        LOG("char: Non displayable");
+		LOG("char: '" << c << "'");
+	else
+		LOG("char: Non displayable");
 }
 
 void	print_float(float f)
@@ -107,9 +107,9 @@ void	print(float f)
 		print_char(static_cast<char>(f));
 
 	if (f < LimitsInt::min() || f > LimitsInt::max() || f != f)
-        print_impossible("int");
-    else
-        print_int(static_cast<int>(f));
+		print_impossible("int");
+	else
+		print_int(static_cast<int>(f));
 
 	print_float(f);
 	print_double(static_cast<double>(f));
@@ -123,14 +123,14 @@ void	print(double d)
 		print_char(static_cast<char>(d));
 
 	if (d < LimitsInt::min() || d > LimitsInt::max() || d != d)
-        print_impossible("int");
-    else
-        print_int(static_cast<int>(d));
+		print_impossible("int");
+	else
+		print_int(static_cast<int>(d));
 
 	if (d < LimitsFloat::min() || d > LimitsFloat::max())
 		print_impossible("float");
-    else
-        print_float(static_cast<float>(d));
+	else
+		print_float(static_cast<float>(d));
 
 	print_double(d);
 }

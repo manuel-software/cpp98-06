@@ -13,6 +13,8 @@
 #include "A.hpp"
 #include "B.hpp"
 #include "C.hpp"
+#include <cstdlib>
+#include <typeinfo>
 
 Base *	generate(void)
 {
