@@ -18,6 +18,7 @@
 # include <limits>
 # include <climits>
 # include <cstdlib>
+# include <cerrno>
 
 # define LOG(x) std::cout << x << std::endl
 # define ERROR(x) std::cerr << x << std::endl
