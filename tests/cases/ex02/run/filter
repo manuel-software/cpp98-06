@@ -1,0 +1,1 @@
+1,2s/^[ABC]$/(A, B or C: random)/
